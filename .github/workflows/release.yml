@@ -12,4 +12,4 @@ jobs:
       plugin_dir: .
       scripts_ref: third-party-plugins
       # The SDK tag built into the package; keep it the one pyproject.toml pins.
-      sdk_ref: v0.5.19
+      sdk_ref: v0.5.20
