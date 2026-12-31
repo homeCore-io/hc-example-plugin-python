@@ -1,0 +1,31 @@
+# hc-example-python: example configuration.
+#
+# In a normal install you never copy this file. homeCore writes the real one
+# when the plugin is installed, hands its path to the process, and restarts the
+# plugin when it changes. This copy is for running the plugin by hand:
+#
+#   python -m hc_example_python.main config/config.toml
+
+# Every plugin has this section, spelled exactly this way. `plugin_id` must be
+# the id homeCore knows the plugin by; homeCore made the password for that id.
+[homecore]
+broker_host = "127.0.0.1"
+broker_port = 1883
+plugin_id   = "plugin.example-python"
+password    = ""
+
+# What this plugin sends to homeCore's live log stream.
+[logging]
+forward_level = "info"      # trace | debug | info | warn | error
+
+# The lights. Leave the section out and the plugin makes two, `light_1` and
+# `light_2`. An id is the light's local id: homeCore knows it as
+# `example-python.<id>`. Only a-z, 0-9, _ and -. Keep it stable: automations and
+# history are keyed to it.
+[[example.devices]]
+id   = "light_1"
+name = "Example light 1"
+
+[[example.devices]]
+id   = "light_2"
+name = "Example light 2"
